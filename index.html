@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special of the Week — Weekly Promo Generator for Restaurants & Bars</title>
+<meta name="description" content="Generate a complete weekly-special promo kit in 60 seconds. Headlines, social captions, hashtags, SMS blast, email subject, and a print-ready flyer brief. Free.">
+<meta name="theme-color" content="#0a0a0f">
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --bg2:#11111a;
+    --bg3:#1a1a26;
+    --line:#26263a;
+    --line2:#33334d;
+    --text:#f0f0f5;
+    --muted:#8e8ea8;
+    --accent:#ff7a2a;
+    --accent2:#ffb347;
+    --green:#39d98a;
+    --pink:#ff5da2;
+    --blue:#5da7ff;
+    --shadow:0 10px 40px rgba(0,0,0,.5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(255,122,42,.10), transparent 60%),
+    radial-gradient(1000px 500px at -10% 30%, rgba(255,93,162,.08), transparent 60%),
+    var(--bg);
+    padding:24px 16px 80px}
+  .wrap{max-width:780px;margin:0 auto}
+  header{text-align:center;margin-bottom:28px;padding-top:8px}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;margin-bottom:14px}
+  .brand .dot{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--pink));display:grid;place-items:center;font-size:20px;box-shadow:0 6px 20px rgba(255,122,42,.4)}
+  h1{font-size:clamp(28px,5vw,40px);font-weight:900;letter-spacing:-.025em;background:linear-gradient(180deg,#fff 0%,#bbb 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1;margin-bottom:10px}
+  .tag{color:var(--muted);font-size:15px;max-width:560px;margin:0 auto}
+  .tag b{color:var(--accent2)}
+
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .card h2{font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .card h2 .step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#000;font-size:12px;font-weight:900}
+
+  .row{display:grid;gap:12px}
+  @media(min-width:560px){.row.two{grid-template-columns:1fr 1fr}.row.three{grid-template-columns:1fr 1fr 1fr}}
+  label{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;font-weight:700}
+  input,select,textarea{width:100%;background:var(--bg3);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:10px;font:inherit;outline:none;transition:border-color .15s,background .15s}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);background:#1f1f2e}
+  textarea{resize:vertical;min-height:60px}
+  select{cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238e8ea8'><path d='M7 10l5 5 5-5z'/></svg>");background-repeat:no-repeat;background-position:right 10px center;padding-right:36px}
+
+  .pillgroup{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{padding:8px 14px;border-radius:999px;background:var(--bg3);border:1px solid var(--line);color:var(--text);cursor:pointer;font-size:13px;font-weight:600;transition:all .15s;user-select:none}
+  .pill:hover{border-color:var(--accent)}
+  .pill.active{background:var(--accent);border-color:var(--accent);color:#0a0a0f}
+
+  .gen-btn{display:block;width:100%;background:linear-gradient(135deg,var(--accent),var(--pink));color:#fff;border:0;padding:16px;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;letter-spacing:.01em;transition:transform .1s,box-shadow .2s;margin-top:10px;box-shadow:0 8px 26px rgba(255,122,42,.35)}
+  .gen-btn:hover{transform:translateY(-1px);box-shadow:0 12px 36px rgba(255,122,42,.5)}
+  .gen-btn:active{transform:translateY(0)}
+
+  #output{display:none}
+  #output.show{display:block;animation:fadeIn .4s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .result-block{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;position:relative}
+  .result-block .label{font-size:11px;color:var(--accent2);text-transform:uppercase;letter-spacing:.14em;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+  .copy-btn{background:var(--bg3);border:1px solid var(--line2);color:var(--muted);padding:5px 10px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:all .15s}
+  .copy-btn:hover{color:var(--text);border-color:var(--accent);background:var(--bg3)}
+  .copy-btn.done{color:var(--green);border-color:var(--green)}
+  .result-text{font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .result-text .head{font-size:18px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3}
+  .result-text .head + .head{padding-top:10px;border-top:1px dashed var(--line);margin-top:10px}
+  .hash{color:var(--blue);font-weight:600}
+  .flyer-spec{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--bg3);padding:14px;border-radius:8px;color:var(--muted);line-height:1.6;border:1px solid var(--line)}
+  .flyer-spec b{color:var(--accent2)}
+
+  .lead{background:linear-gradient(135deg,rgba(255,122,42,.15),rgba(255,93,162,.10));border:1px solid var(--accent);border-radius:14px;padding:18px;margin-top:18px;text-align:center}
+  .lead h3{color:var(--accent2);font-size:16px;margin-bottom:6px;font-weight:800}
+  .lead p{color:var(--text);font-size:14px;margin-bottom:12px}
+  .lead a{display:inline-block;background:#fff;color:#0a0a0f;padding:10px 22px;border-radius:10px;text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.02em}
+  .lead a:hover{background:var(--accent2);color:#0a0a0f}
+
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+  footer a{color:var(--accent2);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+
+  .micro{font-size:12px;color:var(--muted);margin-top:4px}
+  .empty-hint{color:var(--muted);font-size:13px;text-align:center;padding:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand"><span class="dot">🍽️</span> Special of the Week</div>
+  <h1>Your weekly promo, written in 60 seconds.</h1>
+  <p class="tag">Pick a day. Name the dish. Get a full promo kit — <b>headlines, social caption, hashtags, SMS, email subject, and a print-ready flyer brief</b>. Free.</p>
+</header>
+
+<section class="card">
+  <h2><span class="step">1</span> The basics</h2>
+  <div class="row two">
+    <div>
+      <label>What day?</label>
+      <select id="day">
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+      </select>
+    </div>
+    <div>
+      <label>Business name</label>
+      <input id="biz" type="text" placeholder="e.g. Casa del Sol Cantina">
+    </div>
+  </div>
+  <div class="row two" style="margin-top:12px">
+    <div>
+      <label>The special (what's on offer?)</label>
+      <input id="item" type="text" placeholder="e.g. Street Tacos / Margaritas / Wings">
+    </div>
+    <div>
+      <label>Price or deal</label>
+      <input id="price" type="text" placeholder="e.g. $2 each / Half off / BOGO">
+    </div>
+  </div>
+  <div class="row two" style="margin-top:12px">
+    <div>
+      <label>Hours active</label>
+      <input id="hours" type="text" placeholder="e.g. 5–9 PM" value="5–9 PM">
+    </div>
+    <div>
+      <label>City / neighborhood</label>
+      <input id="city" type="text" placeholder="e.g. Palm Springs, CA">
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2><span class="step">2</span> Pick your vibe</h2>
+  <div class="pillgroup" id="vibePills">
+    <span class="pill active" data-vibe="bold">🔥 Bold</span>
+    <span class="pill" data-vibe="cozy">🛋️ Cozy</span>
+    <span class="pill" data-vibe="playful">🎉 Playful</span>
+    <span class="pill" data-vibe="upscale">✨ Upscale</span>
+    <span class="pill" data-vibe="local">📍 Local pride</span>
+  </div>
+  <p class="micro" style="margin-top:10px">Tone affects headlines, captions, and hashtag style.</p>
+</section>
+
+<button class="gen-btn" id="generate">Generate my promo kit →</button>
+
+<section id="output" style="margin-top:22px">
+
+  <div class="result-block">
+    <div class="label">Headlines <button class="copy-btn" data-copy="headlines">Copy</button></div>
+    <div class="result-text" id="r-headlines"></div>
+  </div>
+
+  <div class="result-block">
+    <div class="label">Instagram / Facebook caption <button class="copy-btn" data-copy="caption">Copy</button></div>
+    <div class="result-text" id="r-caption"></div>
+  </div>
+
+  <div class="result-block">
+    <div class="label">Hashtag stack <button class="copy-btn" data-copy="hashtags">Copy</button></div>
+    <div class="result-text" id="r-hashtags"></div>
+  </div>
+
+  <div class="result-block">
+    <div class="label">SMS / push blast (140 char) <button class="copy-btn" data-copy="sms">Copy</button></div>
+    <div class="result-text" id="r-sms"></div>
+  </div>
+
+  <div class="result-block">
+    <div class="label">Email subject + preview <button class="copy-btn" data-copy="email">Copy</button></div>
+    <div class="result-text" id="r-email"></div>
+  </div>
+
+  <div class="result-block">
+    <div class="label">Print flyer brief <button class="copy-btn" data-copy="flyer">Copy</button></div>
+    <div class="result-text"><div class="flyer-spec" id="r-flyer"></div></div>
+  </div>
+
+  <div class="lead">
+    <h3>Want this printed?</h3>
+    <p>Inspired Design can turn this brief into table tents, postcards, and 11×17 posters — usually next-day in the Coachella Valley.</p>
+    <a id="leadlink" href="mailto:Jake@nsprd.com?subject=Print%20order%20from%20Special%20of%20the%20Week">Send to Inspired Design →</a>
+  </div>
+
+</section>
+
+<footer>
+  Built by <a href="https://nsprd.com" target="_blank" rel="noopener">Inspired Design</a> · Free tool · No signup · No tracking ·
+  <a href="#" id="resetlink">Reset</a>
+</footer>
+
+</div>
+
+<script>
+// ============ DATA BANKS ============
+
+const HEADLINE_TEMPLATES = {
+  bold: [
+    "{day} just got dangerous: {item} for {price}",
+    "Stop everything. It's {day} {item} night.",
+    "{item} {price}. {day}s only. Don't miss it.",
+    "The {day} {item} run starts now",
+    "{biz} {day}s = {item} at {price}. End of story."
+  ],
+  cozy: [
+    "Soft lights, warm plates: {day} {item} at {biz}",
+    "Slow down. It's {day} {item} night.",
+    "Pull up a chair — {item} are {price} every {day}",
+    "Your weekly {item} hug, {price} at {biz}",
+    "{day} nights belong to {item}"
+  ],
+  playful: [
+    "{day} called. It wants {item}. ({price}!)",
+    "Plot twist: {item} are {price} every {day}",
+    "Warning ⚠️ {biz} has {item} for {price} on {day}s",
+    "It ain't a real {day} without {item}",
+    "{day} = {item} day. We don't make the rules."
+  ],
+  upscale: [
+    "An evening of {item}. Every {day}. {price}.",
+    "{biz} presents: {day} {item}, {price}",
+    "{day}s, refined. {item} — {price}.",
+    "The {day} {item} ritual. {price}. Reserved for you.",
+    "{item}, perfected. {day}s at {biz}."
+  ],
+  local: [
+    "{city} knows: {day}s mean {item} at {biz}",
+    "Your neighborhood {day} {item} stop — {price}",
+    "{biz} {day}s: {item}, {price}, made for {city}",
+    "The {city} {day} {item} tradition continues — {price}",
+    "Locals only(ish): {item} for {price} every {day}"
+  ]
+};
+
+const CAPTION_TEMPLATES = {
+  bold: "🔥 {DAY} {ITEM} ALERT 🔥\n\n{item} → {price}\nEvery {day} · {hours}\n📍 {biz}{cityLine}\n\nNo reservations. Just walk in hungry. ⚡\n\nTag your crew. ⬇️",
+  cozy: "✨ It's {day} again, friend.\n\nThat means {item} are {price} all night ({hours}).\n\nCome unwind with us at {biz}{cityLine}. Bring whoever makes your week lighter. 🤍",
+  playful: "Listen. We need to talk about {day}s. 👀\n\n{item}. {price}. {hours}.\n\nThat's it. That's the post.\n\n📍 {biz}{cityLine}\n\nDon't @ us when you're craving them on Thursday. 🙃",
+  upscale: "Every {day}, {biz} hosts an evening dedicated to {item}.\n\nOffered at {price}, served between {hours}.\n\n{cityFull}Reservations recommended.",
+  local: "{day} nights in {cityShort} hit different. 🌴\n\n{biz} → {item} for {price}, {hours}.\n\nSee you on the patio. Bring the regulars. 🤝"
+};
+
+const HASHTAG_BANKS = {
+  bold: ["foodie", "eaterspotlight", "drinkup", "tacotuesday", "happyhour"],
+  cozy: ["comfortfood", "datenight", "neighborhoodgem", "supportlocal"],
+  playful: ["foodporn", "yum", "treatyoself", "fridayfeels", "weekendvibes"],
+  upscale: ["finedining", "chefslife", "winepairing", "culinaryartist"],
+  local: ["shoplocal", "supportlocal", "localbusiness", "smallbusiness"]
+};
+
+const DAY_HASHTAGS = {
+  Monday:["mondaymotivation","mondayvibes"],
+  Tuesday:["tacotuesday","tuesdayvibes"],
+  Wednesday:["winewednesday","humpday","wingwednesday"],
+  Thursday:["thirstythursday","throwbackthursday"],
+  Friday:["fridayfeeling","tgif","fridaynight"],
+  Saturday:["saturdaynight","weekendmode"],
+  Sunday:["sundayfunday","brunch"]
+};
+
+// ============ GENERATOR ============
+
+let activeVibe = 'bold';
+
+document.querySelectorAll('#vibePills .pill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('#vibePills .pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    activeVibe = p.dataset.vibe;
+    persist();
+  });
+});
+
+function pickN(arr, n){
+  const copy=[...arr], out=[];
+  while(out.length<n && copy.length){
+    out.push(copy.splice(Math.floor(Math.random()*copy.length),1)[0]);
+  }
+  return out;
+}
+
+function fill(tpl, ctx){
+  return tpl
+    .replace(/\{day\}/g, ctx.day)
+    .replace(/\{DAY\}/g, ctx.day.toUpperCase())
+    .replace(/\{item\}/g, ctx.item)
+    .replace(/\{ITEM\}/g, ctx.item.toUpperCase())
+    .replace(/\{price\}/g, ctx.price)
+    .replace(/\{biz\}/g, ctx.biz)
+    .replace(/\{hours\}/g, ctx.hours)
+    .replace(/\{cityLine\}/g, ctx.city ? `\n📍 ${ctx.city}` : '')
+    .replace(/\{cityShort\}/g, ctx.city ? ctx.city.split(',')[0] : 'town')
+    .replace(/\{cityFull\}/g, ctx.city ? `Located in ${ctx.city}. ` : '')
+    .replace(/\{city\}/g, ctx.city || 'your neighborhood');
+}
+
+function cityTag(city){
+  if(!city) return [];
+  const first = city.split(',')[0].trim().toLowerCase().replace(/\s+/g,'');
+  if(!first) return [];
+  return [first, first+'eats', first+'foodie'];
+}
+
+function itemTag(item){
+  if(!item) return [];
+  const slug = item.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().split(/\s+/).join('');
+  if(!slug) return [];
+  return [slug, slug+'lover', 'best'+slug];
+}
+
+function buildHashtags(ctx){
+  const vibe = HASHTAG_BANKS[activeVibe] || [];
+  const day = DAY_HASHTAGS[ctx.day] || [];
+  const city = cityTag(ctx.city);
+  const item = itemTag(ctx.item);
+  // Dedupe + cap at 15
+  const all = [...new Set([...day, ...item, ...city, ...vibe, 'localeats','foodlover','restaurant','eats'])].slice(0,15);
+  return all.map(h=>'#'+h);
+}
+
+function buildSMS(ctx){
+  const lines = [
+    `🔔 ${ctx.day} ${ctx.item} @ ${ctx.biz} — ${ctx.price}, ${ctx.hours}. See you tonight!`,
+    `${ctx.biz}: ${ctx.item} are ${ctx.price} TONIGHT only. ${ctx.hours}. Come hungry.`,
+    `Tonight at ${ctx.biz}: ${ctx.item} for ${ctx.price}. ${ctx.hours}. Don't miss it.`,
+    `${ctx.day}=${ctx.item} day. ${ctx.price}, ${ctx.hours} at ${ctx.biz}. Reply STOP to opt out.`
+  ];
+  // Pick the shortest that fits 140
+  return lines.filter(s=>s.length<=140).sort((a,b)=>b.length-a.length)[0] || lines[0].slice(0,140);
+}
+
+function buildEmail(ctx){
+  const subjects = {
+    bold:`🔥 ${ctx.day} ${ctx.item} alert — ${ctx.price} tonight`,
+    cozy:`Your ${ctx.day} ${ctx.item} ritual is ready`,
+    playful:`We need to talk about ${ctx.day}s 👀`,
+    upscale:`${ctx.day} at ${ctx.biz} — ${ctx.item}, ${ctx.price}`,
+    local:`${ctx.day} ${ctx.item} in ${(ctx.city||'town').split(',')[0]}`
+  };
+  const previews = {
+    bold:`${ctx.item} for ${ctx.price}, ${ctx.hours}. Get in here.`,
+    cozy:`Slow night, warm plates, ${ctx.item} for ${ctx.price}.`,
+    playful:`Spoiler: ${ctx.item} are ${ctx.price}. You're welcome.`,
+    upscale:`An evening of ${ctx.item}, thoughtfully offered at ${ctx.price}.`,
+    local:`${ctx.biz} → ${ctx.item}, ${ctx.price}, ${ctx.hours}.`
+  };
+  return `Subject:  ${subjects[activeVibe]}\nPreview:  ${previews[activeVibe]}`;
+}
+
+function buildFlyer(ctx){
+  return `╔══════════════════════════════════════╗
+  PRINT FLYER BRIEF — POSTCARD (4×6 in)
+╚══════════════════════════════════════╝
+
+SIZE       4 × 6 inches
+BLEED      0.125" all sides
+SAFE       0.25" inside trim
+DPI        300
+COLOR      CMYK
+
+LAYOUT (top to bottom):
+
+  ▸ HERO HEADLINE
+    "${pickN(HEADLINE_TEMPLATES[activeVibe],1).map(t=>fill(t,ctx))[0]}"
+    Sans-serif display, 38–48pt, top-third placement
+
+  ▸ THE OFFER (huge visual anchor)
+    ${ctx.item.toUpperCase()}
+    ${ctx.price}
+    Center, 60–80pt, drop shadow
+
+  ▸ DAY + TIME BAND
+    EVERY ${ctx.day.toUpperCase()} · ${ctx.hours}
+    Bold, single-line ribbon, 18–22pt
+
+  ▸ BUSINESS + LOCATION
+    ${ctx.biz}${ctx.city ? '\n    '+ctx.city : ''}
+    Bottom-left, 12–14pt
+
+  ▸ CTA / QR CODE
+    Bottom-right: QR to website or Instagram
+    Optional: "Tag us @${ctx.biz.replace(/\s+/g,'').toLowerCase()}"
+
+PHOTOGRAPHY
+  Hero photo of ${ctx.item}, shot from above on dark surface.
+  Warm color grade if "bold/cozy/local", clean white if "upscale".
+
+ALSO SIZED FOR
+  ▸ 8.5×11 flyer  (scale ×1.875)
+  ▸ 11×17 poster  (scale ×3.667 — increase headline weight)
+  ▸ Table tent 4×6 folded (use top half only)
+
+NEXT STEP
+  Hand this brief + your logo to a designer, or send to Inspired Design
+  for next-day print in the Coachella Valley.`;
+}
+
+function generate(){
+  const ctx = {
+    day:  document.getElementById('day').value,
+    biz:  document.getElementById('biz').value.trim() || 'Your Spot',
+    item: document.getElementById('item').value.trim() || 'the special',
+    price:document.getElementById('price').value.trim() || 'a great price',
+    hours:document.getElementById('hours').value.trim() || '5–9 PM',
+    city: document.getElementById('city').value.trim()
+  };
+
+  // Headlines
+  const heads = pickN(HEADLINE_TEMPLATES[activeVibe], 3).map(t => fill(t, ctx));
+  document.getElementById('r-headlines').innerHTML = heads.map(h=>`<div class="head">${escapeHtml(h)}</div>`).join('');
+
+  // Caption
+  document.getElementById('r-caption').textContent = fill(CAPTION_TEMPLATES[activeVibe], ctx);
+
+  // Hashtags
+  const tags = buildHashtags(ctx);
+  document.getElementById('r-hashtags').innerHTML = tags.map(t=>`<span class="hash">${t}</span>`).join(' ');
+
+  // SMS
+  document.getElementById('r-sms').textContent = buildSMS(ctx);
+
+  // Email
+  document.getElementById('r-email').textContent = buildEmail(ctx);
+
+  // Flyer
+  document.getElementById('r-flyer').textContent = buildFlyer(ctx);
+
+  // Lead link with prefilled subject + body
+  const body = encodeURIComponent(
+    `Hi Jake,\n\nI'd like to print my ${ctx.day} ${ctx.item} promo from Special of the Week.\n\nBusiness: ${ctx.biz}\nLocation: ${ctx.city || '(not set)'}\nDay/time: ${ctx.day}, ${ctx.hours}\nThe offer: ${ctx.item} — ${ctx.price}\n\nLet me know pricing on postcards and posters.\n\nThanks!`
+  );
+  document.getElementById('leadlink').href = `mailto:Jake@nsprd.com?subject=Print%20order%20from%20Special%20of%20the%20Week&body=${body}`;
+
+  // Show
+  const out = document.getElementById('output');
+  out.classList.add('show');
+  setTimeout(()=>out.scrollIntoView({behavior:'smooth',block:'start'}),50);
+
+  persist();
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+document.getElementById('generate').addEventListener('click', generate);
+
+// ============ COPY BUTTONS ============
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.copy;
+    const map = {
+      headlines: () => Array.from(document.querySelectorAll('#r-headlines .head')).map(d=>d.textContent).join('\n\n'),
+      caption: () => document.getElementById('r-caption').textContent,
+      hashtags: () => document.getElementById('r-hashtags').textContent,
+      sms: () => document.getElementById('r-sms').textContent,
+      email: () => document.getElementById('r-email').textContent,
+      flyer: () => document.getElementById('r-flyer').textContent
+    };
+    const text = map[key]();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('done');
+      const old = btn.textContent;
+      btn.textContent = '✓ Copied';
+      setTimeout(()=>{btn.classList.remove('done');btn.textContent=old;},1500);
+    });
+  });
+});
+
+// ============ PERSISTENCE ============
+
+const KEY = 'sotw_v1';
+function persist(){
+  const data = {
+    day: document.getElementById('day').value,
+    biz: document.getElementById('biz').value,
+    item: document.getElementById('item').value,
+    price: document.getElementById('price').value,
+    hours: document.getElementById('hours').value,
+    city: document.getElementById('city').value,
+    vibe: activeVibe
+  };
+  try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){}
+}
+function restore(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    const d = JSON.parse(raw);
+    if(d.day) document.getElementById('day').value = d.day;
+    if(d.biz) document.getElementById('biz').value = d.biz;
+    if(d.item) document.getElementById('item').value = d.item;
+    if(d.price) document.getElementById('price').value = d.price;
+    if(d.hours) document.getElementById('hours').value = d.hours;
+    if(d.city) document.getElementById('city').value = d.city;
+    if(d.vibe){
+      activeVibe = d.vibe;
+      document.querySelectorAll('#vibePills .pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.vibe === d.vibe);
+      });
+    }
+  }catch(e){}
+}
+['day','biz','item','price','hours','city'].forEach(id => {
+  document.getElementById(id).addEventListener('input', persist);
+  document.getElementById(id).addEventListener('change', persist);
+});
+
+document.getElementById('resetlink').addEventListener('click', e => {
+  e.preventDefault();
+  try{ localStorage.removeItem(KEY); }catch(err){}
+  location.reload();
+});
+
+restore();
+</script>
+</body>
+</html>
